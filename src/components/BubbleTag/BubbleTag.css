@@ -1,0 +1,89 @@
+.bubble-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+  transform: rotate(var(--bubble-rotate, -2deg));
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: var(--z-ui);
+}
+
+.bubble-tag--ink {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.bubble-tag--cream {
+  background-color: var(--color-cream);
+  color: var(--color-kiwi-deep);
+}
+
+.bubble-tag__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bubble-tag__tail {
+  position: absolute;
+  left: 10px;
+  bottom: -9px;
+  pointer-events: none;
+  transform-origin: 4px 0px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bubble-tag--ink .bubble-tag__tail {
+  color: var(--color-ink);
+}
+
+.bubble-tag--cream .bubble-tag__tail {
+  color: var(--color-cream);
+}
+
+.bubble-tag:hover {
+  transform: rotate(var(--bubble-rotate, -2deg)) scale(1.08);
+}
+
+.bubble-tag:hover .bubble-tag__tail {
+  animation: bubble-tail-wiggle 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bubble-tag:active {
+  transform: rotate(var(--bubble-rotate, -2deg)) scale(0.97);
+}
+
+@keyframes bubble-tail-wiggle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  35% {
+    transform: rotate(-16deg) scale(1.12);
+  }
+  70% {
+    transform: rotate(10deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-tag,
+  .bubble-tag__tail {
+    transition: none;
+    animation: none !important;
+  }
+}

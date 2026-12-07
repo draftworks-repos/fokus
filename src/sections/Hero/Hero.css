@@ -1,0 +1,332 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  height: 100svh;
+  width: 100%;
+  background-color: var(--color-kiwi-bg);
+  overflow: hidden;
+}
+
+/* L1 Giant FOKUS Wordmark (fits stage zone, top edge >= --nav-h + 2svh) */
+.hero__wordmark-layer {
+  position: absolute;
+  top: calc(var(--nav-h) + 3.5svh);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: var(--z-wordmark);
+}
+
+.hero__wordmark-parallax {
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
+
+.hero__wordmark {
+  font-family: var(--font-display);
+  font-size: min(36vw, 62svh);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+  white-space: nowrap;
+  text-align: center;
+  /* Real FOKUS logo 45deg stacked 1px ink extrusion up to 14px */
+  text-shadow:
+    1px 1px 0 var(--color-ink),
+    2px 2px 0 var(--color-ink),
+    3px 3px 0 var(--color-ink),
+    4px 4px 0 var(--color-ink),
+    5px 5px 0 var(--color-ink),
+    6px 6px 0 var(--color-ink),
+    7px 7px 0 var(--color-ink),
+    8px 8px 0 var(--color-ink),
+    9px 9px 0 var(--color-ink),
+    10px 10px 0 var(--color-ink),
+    11px 11px 0 var(--color-ink),
+    12px 12px 0 var(--color-ink),
+    13px 13px 0 var(--color-ink),
+    14px 14px 0 var(--color-ink);
+}
+
+.hero__wordmark .rubber-text__line,
+.hero__wordmark .rubber-word,
+.hero__wordmark .rubber-char {
+  overflow: visible;
+}
+
+/* L2 Multi-copy Splashes */
+.hero__splash-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-splash);
+  will-change: transform, opacity;
+}
+
+.hero__burst-origin {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.hero__burst-splash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(31vw, 49svh, 400px);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero__burst-splash-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.76;
+  filter: brightness(1.12) contrast(0.83) saturate(1.1)
+    drop-shadow(2px 3px 4px rgb(0 0 0 / 0.09));
+}
+
+.hero__base-splashes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__base-splashes--back {
+  z-index: var(--z-splash);
+}
+
+.hero__base-splashes--front {
+  z-index: var(--z-splash-front);
+}
+
+.hero__base-splash {
+  position: absolute;
+  bottom: calc(var(--tape-a-h) * var(--splash-tape-height-fraction, 0.34) + var(--splash-vertical-offset, 0px));
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero__base-splash-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: var(--png-tone) var(--png-shadow-md);
+}
+
+/* L4 Bottle Slot (~100svh tall, top ~4svh, lower base extends behind marquee tape) */
+.hero__bottle-slot {
+  position: absolute;
+  top: 4svh;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100svh;
+  width: min(46vw, 480px);
+  z-index: var(--z-bottle-stage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero__bottle-slot.is-handed-off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__bottle-tilt,
+.hero__bottle-body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.hero__bottle-trigger {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.hero__bottle-slot.is-handed-off .hero__bottle-trigger {
+  pointer-events: none;
+}
+
+.hero__bottle-img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: var(--png-tone) var(--png-shadow-lg);
+}
+
+/* Purple 400 ml sticker on bottle right shoulder */
+.hero__bottle-sticker {
+  position: absolute;
+  top: 22%;
+  right: 20%;
+  width: 4.1rem;
+  height: 4.1rem;
+  border-radius: 50%;
+  background-color: var(--color-purple);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.82rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(9deg);
+  pointer-events: none;
+}
+
+/* L6 Foot Zone UI above Marquee Tape */
+.hero__ui {
+  position: relative;
+  z-index: var(--z-ui);
+  height: 100svh;
+  pointer-events: none;
+}
+
+.hero__foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tape-a-h) + 4vw + 3svh);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.hero__bottom-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  max-width: 340px;
+  pointer-events: auto;
+}
+
+.hero__sub {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.2;
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
+}
+
+.hero__cta {
+  font-size: 1rem;
+  padding: 0.72rem 1.35rem;
+}
+
+.hero__meta-text {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.84rem, 1.1vw, 1rem);
+  letter-spacing: 0.03em;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .hero__wordmark-layer {
+    top: calc(var(--nav-h) + 5svh);
+  }
+
+  .hero__wordmark {
+    font-size: min(35vw, 46svh);
+    text-shadow:
+      1px 1px 0 var(--color-ink),
+      2px 2px 0 var(--color-ink),
+      3px 3px 0 var(--color-ink),
+      4px 4px 0 var(--color-ink),
+      5px 5px 0 var(--color-ink),
+      6px 6px 0 var(--color-ink),
+      7px 7px 0 var(--color-ink),
+      8px 8px 0 var(--color-ink),
+      9px 9px 0 var(--color-ink);
+  }
+
+  .hero__bottle-slot {
+    top: auto;
+    bottom: -1.5svh;
+    height: 55svh;
+    width: auto;
+  }
+
+  .hero__burst-origin {
+    top: 82%;
+  }
+
+  .hero__bottle-sticker {
+    top: 22%;
+    right: 19%;
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 0.62rem;
+  }
+
+  .hero__base-splash {
+    --splash-tape-height-fraction: 0.88;
+  }
+
+  .hero__foot {
+    bottom: calc(var(--tape-a-h) + 4vw + 3svh);
+    align-items: flex-end;
+    gap: 0.4rem;
+  }
+
+  .hero__bottom-left {
+    max-width: 108px;
+    gap: 0.45rem;
+  }
+
+  .hero__sub {
+    font-size: 0.72rem;
+    line-height: 1.15;
+  }
+
+  .hero__cta {
+    font-size: 0.78rem;
+    padding: 0.44rem 0.82rem;
+  }
+
+  .hero__meta-text {
+    font-size: 0.64rem;
+    max-width: 96px;
+    white-space: normal;
+    text-align: right;
+    line-height: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__base-splash {
+    opacity: 1;
+  }
+}

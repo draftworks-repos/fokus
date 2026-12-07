@@ -1,0 +1,6 @@
+{
+  "name": "FOKUS",
+  "description": "No-added-sugar drink storefront for FOKUS by Triggered Insaan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

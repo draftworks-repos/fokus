@@ -1,0 +1,61 @@
+:root {
+  /* Core brand tokens */
+  --color-ink: #0b0b0b;
+  --color-white: #ffffff;
+  --color-cream: #fff3d6;
+  --color-purple: #7b2ff7;
+  --color-sticker-yellow: #ffd21f;
+  --color-sticker-yellow-ink: #6b4100;
+
+  /* Kiwi Lemon */
+  --color-kiwi-bg: #35d03b;
+  --color-kiwi-ray: #2db833;
+  --color-kiwi-deep: #0f5a16;
+
+  /* Mango Pineapple */
+  --color-mango-bg: #ffc21a;
+  --color-mango-ray: #ffab00;
+  --color-mango-deep: #6b4100;
+
+  /* Strawberry Watermelon */
+  --color-strawberry-bg: #ff3b30;
+  --color-strawberry-ray: #e02a21;
+  --color-strawberry-deep: #7a0f0b;
+
+  /* Layout & Tape Geometry */
+  --gutter: clamp(16px, 3.5vw, 64px);
+  --nav-h: clamp(64px, 8svh, 88px);
+  --tape-a-h: clamp(60px, 7.5vw, 112px);
+  --tape-b-h: calc(0.62 * var(--tape-a-h));
+
+  /* Shared Top-Left Lighting Filter Scale (one tone + down-right soft drop shadow) */
+  --png-tone: saturate(1.06) contrast(1.04);
+  --png-shadow-lg: drop-shadow(16px 20px 18px rgba(0, 0, 0, 0.28));
+  --png-shadow-md: drop-shadow(10px 13px 12px rgba(0, 0, 0, 0.28));
+  --png-shadow-sm: drop-shadow(5px 7px 6px rgba(0, 0, 0, 0.28));
+  --png-shadow-xs: drop-shadow(3px 4px 4px rgba(0, 0, 0, 0.28));
+
+  /* Typography */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-marker: 'Permanent Marker', cursive;
+
+  /* Z-index depth hierarchy:
+     Tape (60) sits ABOVE BottleStage (20), hero splashes (10/24), hero fruits (14/28/30), DropCanvas (35),
+     and BELOW Navbar (500). */
+  --z-bg: 1;
+  --z-wordmark: 4;
+  --z-splash: 10;
+  --z-fruits-back: 14;
+  --z-section2-ui: 16;
+  --z-bottle-stage: 20;
+  --z-splash-front: 24;
+  --z-fruits-front: 28;
+  --z-fruits-edge: 30;
+  --z-drop-canvas: 35;
+  --z-ui: 45;
+  --z-marquee: 60;
+  --z-navbar: 500;
+  --z-grain: 950;
+  --z-loader: 9999;
+}

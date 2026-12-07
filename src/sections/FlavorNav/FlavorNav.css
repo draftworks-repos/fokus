@@ -1,0 +1,319 @@
+.flavor-nav {
+  position: relative;
+  min-height: 112svh;
+  width: 100%;
+  overflow: hidden;
+  padding-top: calc(var(--tape-b-h) + 6vw + 3svh);
+  padding-bottom: 8svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.flavor-nav__bg-base,
+.flavor-nav__bg-wipe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-bg);
+  overflow: hidden;
+}
+
+.flavor-nav__bg-wipe {
+  z-index: 2;
+  clip-path: circle(0px);
+  will-change: clip-path;
+}
+
+.flavor-nav__sunburst {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: 185vmax;
+  height: 185vmax;
+  border-radius: 50%;
+  opacity: 0.42;
+  animation: sunburst-spin 80s linear infinite;
+}
+
+/* 5 back + 4 front splash copies anchoring bottles' lower 15% on the 8svh ground line */
+.flavor-nav__splashes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flavor-nav__splashes--back {
+  z-index: var(--z-splash);
+}
+
+.flavor-nav__splashes--front {
+  z-index: var(--z-splash-front);
+}
+
+.flavor-nav__splash-copy {
+  position: absolute;
+  bottom: 6.2svh;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.flavor-nav__splash-copy--front {
+  bottom: 5.2svh;
+}
+
+.flavor-nav__splash-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: var(--png-tone) var(--png-shadow-md);
+}
+
+/* Center 3-bottle carousel (ground line 8svh above bottom, center bottle ~70svh tall) */
+.flavor-nav__carousel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-bottle-stage);
+  touch-action: pan-y;
+}
+
+/* Exact center anchor measured by useBottleTravel */
+.flavor-nav__bottle-slot {
+  position: absolute;
+  bottom: 8svh;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 70svh;
+  width: min(34vw, 430px);
+  pointer-events: none;
+}
+
+.flavor-nav__carousel-item {
+  position: absolute;
+  bottom: 8svh;
+  left: 50%;
+  width: min(34vw, 430px);
+  height: 70svh;
+  margin-left: calc(min(34vw, 430px) / -2);
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.flavor-nav__carousel-item.is-travel-hidden .flavor-nav__bottle-btn,
+.flavor-nav__carousel-item.is-travel-hidden .flavor-nav__ground-shadow {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Soft elliptical ground contact shadow (only soft ground shadow allowed) */
+.flavor-nav__ground-shadow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 66%;
+  height: 22px;
+  border-radius: 50%;
+  background-color: rgba(11, 11, 11, 0.22);
+  filter: blur(18px);
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.flavor-nav__bottle-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: center bottom;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.flavor-nav__bottle-btn:disabled {
+  cursor: wait;
+}
+
+.flavor-nav__bottle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: var(--png-tone) var(--png-shadow-lg);
+}
+
+/* Shared container UI (z: 16 — sits BELOW bottle group in z-order, outside center +-28vw) */
+.flavor-nav__container {
+  position: relative;
+  z-index: var(--z-section2-ui);
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  pointer-events: none;
+}
+
+.flavor-nav__header {
+  max-width: max(180px, calc(22vw - var(--gutter)));
+  pointer-events: auto;
+}
+
+.flavor-nav__heading {
+  font-size: clamp(2.5rem, 4.35vw, 4.75rem);
+  color: var(--color-ink);
+  line-height: 0.88;
+}
+
+.flavor-nav__heading-outline {
+  -webkit-text-stroke: 3px var(--color-kiwi-deep);
+}
+
+.flavor-nav__details {
+  max-width: max(180px, calc(22vw - var(--gutter)));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  pointer-events: auto;
+}
+
+.flavor-nav__name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 3.35rem);
+  line-height: 0.96;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.flavor-nav__tagline {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.flavor-nav__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* Bottom-left & bottom-right active-flavor fruit clusters */
+.flavor-nav__clusters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-fruits-front);
+  overflow: hidden;
+}
+
+.flavor-nav__cluster-item {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.flavor-nav__cluster-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  filter: var(--png-tone) var(--png-shadow-md);
+}
+
+.flavor-nav__hint {
+  margin-top: 0.75rem;
+  width: fit-content;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+  font-family: var(--font-marker);
+  font-size: clamp(0.95rem, 1.35vw, 1.18rem);
+  color: var(--color-ink);
+  opacity: 0.9;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .flavor-nav__container {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.85rem;
+  }
+
+  .flavor-nav__header,
+  .flavor-nav__details {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .flavor-nav {
+    min-height: 106svh;
+    padding-top: calc(var(--nav-h) + var(--tape-b-h) + 5vw);
+    padding-bottom: 8svh;
+  }
+
+  .flavor-nav__heading {
+    font-size: clamp(2.35rem, 10.5vw, 3.2rem);
+  }
+
+  .flavor-nav__heading-outline {
+    -webkit-text-stroke-width: 2px;
+  }
+
+  .flavor-nav__name {
+    font-size: clamp(1.7rem, 7vw, 2.25rem);
+  }
+
+  .flavor-nav__tagline {
+    font-size: 0.9rem;
+  }
+
+  .flavor-nav__details {
+    gap: 0.5rem;
+  }
+
+  .flavor-nav__bottle-slot,
+  .flavor-nav__carousel-item {
+    bottom: 8svh;
+    height: 48svh;
+    width: min(56vw, 260px);
+  }
+
+  .flavor-nav__carousel-item {
+    margin-left: calc(min(56vw, 260px) / -2);
+  }
+
+  .flavor-nav__splash-copy {
+    bottom: 6.5svh;
+    width: 30vw !important;
+  }
+
+  .flavor-nav__splash-copy--front {
+    bottom: 5.5svh;
+    width: 22vw !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flavor-nav__sunburst {
+    animation: none;
+  }
+
+  .flavor-nav__splash-copy {
+    opacity: 1;
+  }
+}

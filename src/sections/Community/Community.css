@@ -1,0 +1,283 @@
+.community {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-sticker-yellow);
+  color: var(--color-ink);
+  overflow: hidden;
+  padding-top: calc(var(--nav-h) + 1.5rem);
+  padding-bottom: clamp(2rem, 5svh, 4rem);
+  contain: style;
+}
+
+/* Header block inside shared container */
+.community__header-container {
+  position: relative;
+  z-index: 25;
+}
+
+.community__header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.25rem, 3vw, 3.5rem);
+}
+
+.community__header-left {
+  flex: 0 1 auto;
+}
+
+.community__heading {
+  font-size: clamp(2.65rem, 4.4vw, 4.85rem);
+  line-height: 0.88;
+  color: var(--color-ink);
+}
+
+.community__heading-outline {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--color-ink);
+}
+
+.community__header-right {
+  flex: 0 1 auto;
+  max-width: 36ch;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.community__subtitle {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.community__hint {
+  font-family: var(--font-marker);
+  font-size: clamp(0.9rem, 1.05vw, 1.08rem);
+  color: var(--color-ink);
+  opacity: 0.85;
+  transform: rotate(-2deg);
+  margin: 0;
+}
+
+/* Full-bleed wall below header */
+.community__wall {
+  position: relative;
+  width: 100vw;
+  min-height: 122svh;
+  margin-top: clamp(1.5rem, 3.5svh, 3rem);
+  overflow: hidden;
+}
+
+.community__item {
+  position: absolute;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+}
+
+.community__item-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .community__item:hover .community__item-inner {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+/* Symmetrical 3px white sticker outline + shared top-left soft shadow */
+.community-sticker {
+  filter: drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    var(--png-tone)
+    var(--png-shadow-md);
+  transition: filter 0.12s ease;
+}
+
+.community__item.is-squashing .community-sticker {
+  filter: drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    var(--png-tone)
+    var(--png-shadow-xs);
+}
+
+.community__item.is-squashing .community-post {
+  filter: var(--png-tone) var(--png-shadow-xs);
+}
+
+.community__sticker-img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.community__item--fruit .community__fruit-img {
+  width: auto;
+  height: 100%;
+}
+
+/* Post tiles: 4:5 frame, 10px white border, 10px radius, 2 cream tape strips, optional play badge */
+.community-post {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background-color: var(--color-white);
+  border: 10px solid var(--color-white);
+  border-radius: 10px;
+}
+
+.community-post__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: #161616;
+}
+
+.community-post__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Pure CSS translucent cream tape rectangles on top corners */
+.community-post__tape {
+  position: absolute;
+  top: -15px;
+  width: clamp(32px, 3.2vw, 48px);
+  height: 14px;
+  background-color: rgba(255, 243, 214, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.community-post__tape--tl {
+  left: -10px;
+  transform: rotate(-28deg);
+}
+
+.community-post__tape--tr {
+  right: -10px;
+  transform: rotate(28deg);
+}
+
+/* Small play triangle badge in corner */
+.community-post__play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background-color: rgba(11, 11, 11, 0.78);
+  color: var(--color-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Caption BubbleTag styling */
+.community-caption {
+  font-size: clamp(0.86rem, 1.05vw, 1rem);
+  padding: 0.56rem 1.05rem;
+}
+
+.community__item--caption {
+  z-index: 40;
+}
+
+/* Mobile (<= 768px): tight collage, no Draggable, smooth vertical touch scroll */
+@media (max-width: 768px) {
+  .community {
+    padding-top: calc(var(--nav-h) + 1rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .community__header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .community__heading {
+    font-size: clamp(2.4rem, 11vw, 3.3rem);
+  }
+
+  .community__heading-outline {
+    -webkit-text-stroke-width: 2px;
+  }
+
+  .community__header-right {
+    align-items: flex-start;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .community__hint {
+    display: none;
+  }
+
+  .community__wall {
+    min-height: 150svh;
+    height: 150svh;
+    margin-top: 1.25rem;
+  }
+
+  .community__item {
+    min-width: 14vw;
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+
+  .community__item--fruit .community__fruit-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .community-post {
+    border-width: 7px;
+    border-radius: 8px;
+  }
+
+  .community-post__tape {
+    top: -11px;
+    width: 28px;
+    height: 11px;
+  }
+
+  .community-caption {
+    font-size: 0.82rem;
+    padding: 0.44rem 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community__item-inner,
+  .community-sticker {
+    transition: none;
+  }
+}

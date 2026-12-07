@@ -1,0 +1,47 @@
+.hero-droplets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-fruits-front);
+  overflow: hidden;
+}
+
+.hero-droplets__dot {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #26b52b;
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.28));
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.hero-droplets__dot::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 20%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-droplets__ice {
+  position: absolute;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.hero-droplets__ice-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: var(--png-tone) var(--png-shadow-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-droplets__dot,
+  .hero-droplets__ice {
+    will-change: auto;
+  }
+}

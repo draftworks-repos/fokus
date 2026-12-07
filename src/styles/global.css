@@ -1,0 +1,65 @@
+html {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-kiwi-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-kiwi-bg);
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+body.is-loading {
+  overflow: hidden;
+  height: 100svh;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Shared layout container across Hero, FlavorNav, and Navbar */
+.container {
+  width: min(100% - 2 * var(--gutter), 1920px);
+  margin-inline: auto;
+}
+
+/* Subtle 6% grain overlay (bitmap noise tile set by App.jsx) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-grain);
+  opacity: 0.06;
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* Focus-visible ring for keyboard accessibility */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@keyframes sunburst-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

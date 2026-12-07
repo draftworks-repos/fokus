@@ -1,0 +1,564 @@
+.inside {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  background-color: var(--color-cream);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  contain: style;
+}
+
+/* Shared directional top-left lighting class (.lit) scoped exclusively to Section 3 */
+.lit {
+  filter: var(--png-tone) var(--png-shadow-md);
+}
+
+.lit--sm {
+  filter: var(--png-tone) var(--png-shadow-sm);
+}
+
+.lit--lg {
+  filter: var(--png-tone) var(--png-shadow-lg);
+}
+
+.lit--blurred {
+  filter: blur(5px) var(--png-tone) var(--png-shadow-lg);
+}
+
+.inside__container {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(var(--nav-h) + 1rem);
+  padding-bottom: 5.5svh;
+  pointer-events: none;
+  z-index: 32;
+}
+
+/* Top-left header matching Section 2 sizing and outline treatment */
+.inside__header {
+  max-width: max(200px, calc(26vw - var(--gutter)));
+  pointer-events: auto;
+}
+
+.inside__heading {
+  font-size: clamp(2.5rem, 4.35vw, 4.75rem);
+  color: var(--color-ink);
+  line-height: 0.88;
+}
+
+.inside__heading-outline {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--color-ink);
+}
+
+/* Giant Beat 4 outlined "0" behind bottle */
+.inside__zero-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.inside__zero-glyph {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 72svh;
+  line-height: 0.82;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--color-ink);
+  transform: scaleX(1.38);
+  user-select: none;
+}
+
+/* Giant beat word behind bottle (~78vw wide, capped at 46svh tall) */
+.inside__word-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.inside__word-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84vw;
+}
+
+.inside__word {
+  font-family: var(--font-display);
+  font-size: min(46svh, calc(78vw / (var(--char-count, 6) * 0.45)));
+  line-height: 0.88;
+  letter-spacing: var(--word-tracking, -0.02em);
+  word-spacing: var(--word-spacing, 0.08em);
+  color: var(--color-ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  user-select: none;
+}
+
+.inside__word--exiting {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.inside__word .rubber-text__line,
+.inside__word .rubber-word,
+.inside__word .rubber-char {
+  overflow: visible;
+}
+
+/* Swarm layers (back z: 8 behind bottle, front z: 24 in front of bottle) */
+.inside__swarm-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.inside__swarm-layer--back {
+  z-index: 8;
+}
+
+.inside__swarm-layer--front {
+  z-index: 24;
+}
+
+.inside__swarm-parallax {
+  position: absolute;
+  inset: 0;
+}
+
+.inside__swarm-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.inside__swarm-bob {
+  width: 100%;
+  height: 100%;
+}
+
+.inside__swarm-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+/* Beat 3 CSS droplets (flat flavor color + single white highlight dot) */
+.inside__droplets-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 23;
+  overflow: hidden;
+}
+
+.inside__droplet {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--droplet-color, var(--color-kiwi-bg));
+  transform: translate(-50%, -50%);
+  animation-name: inside-droplet-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.inside__droplet::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 22%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+@keyframes inside-droplet-float {
+  0% {
+    transform: translate(-50%, calc(-50% + var(--rise-px, 16px) * 0.5))
+      translateX(calc(var(--drift-x, 6px) * -0.5));
+  }
+  100% {
+    transform: translate(-50%, calc(-50% - var(--rise-px, 16px) * 0.5))
+      translateX(calc(var(--drift-x, 6px) * 0.5));
+  }
+}
+
+/* Center bottle (~88svh desktop, base slightly cropped at bottom) */
+.inside__bottle-slot {
+  position: absolute;
+  bottom: -4svh;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 88svh;
+  aspect-ratio: 2 / 3;
+  width: auto;
+  z-index: var(--z-bottle-stage);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.inside__bottle-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.inside__bottle-wrap.is-travel-hidden {
+  opacity: 0;
+}
+
+.inside__ground-shadow {
+  position: absolute;
+  bottom: 2.5svh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58%;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(11, 11, 11, 0.22);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.inside__bottle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Pulsing Hotspot ON the bottle + BubbleTag next to it (no connector line) */
+.inside__hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  z-index: 28;
+  pointer-events: none;
+}
+
+.inside__hotspot-ring {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid var(--hotspot-ring, var(--color-kiwi-deep));
+  background-color: rgba(255, 243, 214, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.inside__hotspot-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--hotspot-pulse, var(--color-kiwi-bg));
+  animation: inside-hotspot-pulse 1.9s ease-out infinite;
+}
+
+.inside__hotspot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--hotspot-dot, var(--color-ink));
+}
+
+@keyframes inside-hotspot-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.inside__hotspot-tag {
+  font-size: 0.88rem;
+  padding: 0.36rem 0.75rem;
+  white-space: nowrap;
+}
+
+/* Callout: lower-left on odd beats, lower-right on even beats, Bricolage 800 18-22px */
+.inside__callout-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.inside__callout-row.is-even {
+  justify-content: flex-end;
+}
+
+.inside__callout {
+  max-width: min(26vw, 340px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.38rem;
+  pointer-events: auto;
+}
+
+.inside__callout-row.is-even .inside__callout {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.inside__callout-meta {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.85rem, 1vw, 0.96rem);
+  letter-spacing: 0.08em;
+  color: var(--callout-accent, var(--color-kiwi-deep));
+  text-transform: uppercase;
+}
+
+.inside__callout-title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.inside__callout-line {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1.125rem, 1.4vw, 1.32rem);
+  line-height: 1.25;
+  color: var(--color-ink);
+  opacity: 0.86;
+}
+
+.inside__zero-tag {
+  margin-top: 0.45rem;
+  font-size: 0.86rem;
+  padding: 0.4rem 0.85rem;
+}
+
+/* Vertical stepper at right edge inside shared container (not buttons) */
+.inside__stepper {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  z-index: 36;
+  pointer-events: none;
+}
+
+.inside__step-item {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--color-ink);
+  opacity: 0.32;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease,
+    font-size 0.24s ease;
+  user-select: none;
+}
+
+.inside__step-item.is-active {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 2.5vw, 2.65rem);
+  opacity: 1;
+  color: var(--stepper-accent, var(--color-ink));
+}
+
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
+  .inside__container {
+    padding-top: calc(var(--nav-h) + 0.5rem);
+    padding-bottom: 2svh;
+  }
+
+  .inside__heading {
+    font-size: clamp(2.35rem, 10.5vw, 3.2rem);
+  }
+
+  .inside__heading-outline {
+    -webkit-text-stroke-width: 2px;
+  }
+
+  .inside__zero-glyph {
+    font-size: 52svh;
+    -webkit-text-stroke-width: 2.5px;
+  }
+
+  .inside__word-stage {
+    align-items: center;
+  }
+
+  .inside__word-wrap {
+    width: 94vw;
+  }
+
+  .inside__word {
+    font-size: min(30svh, var(--mobile-word-size-cap, 30svh), calc(92vw / (var(--char-count, 6) * 0.45)));
+  }
+
+  .inside__bottle-slot {
+    bottom: 11.5svh;
+    height: 62svh;
+  }
+
+  .inside__hotspot-ring {
+    width: 20px;
+    height: 20px;
+  }
+
+  .inside__hotspot-tag {
+    font-size: 0.74rem;
+    padding: 0.28rem 0.56rem;
+  }
+
+  .inside__callout-row,
+  .inside__callout-row.is-even {
+    justify-content: center;
+  }
+
+  .inside__callout,
+  .inside__callout-row.is-even .inside__callout {
+    max-width: 92vw;
+    align-items: center;
+    text-align: center;
+    gap: 0.2rem;
+  }
+
+  .inside__callout-meta {
+    font-size: 0.78rem;
+  }
+
+  .inside__callout-title,
+  .inside__callout-line {
+    font-size: 1rem;
+  }
+
+  .inside__zero-tag {
+    margin-top: 0.25rem;
+    font-size: 0.76rem;
+    padding: 0.3rem 0.65rem;
+  }
+
+  /* Stepper becomes 4 small dots at top right */
+  .inside__stepper {
+    top: calc(var(--nav-h) + 1rem);
+    right: var(--gutter);
+    transform: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.48rem;
+  }
+
+  .inside__step-item {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-ink);
+    opacity: 0.26;
+    font-size: 0;
+    overflow: hidden;
+  }
+
+  .inside__step-item.is-active {
+    width: 11px;
+    height: 11px;
+    font-size: 0;
+    opacity: 1;
+    background-color: var(--stepper-accent, var(--color-ink));
+  }
+}
+
+/* Reduced motion: 4 beats stacked vertically, bottle + word + callout, no swarm animation */
+.inside--reduced {
+  height: auto;
+  min-height: 100svh;
+  padding-top: calc(var(--nav-h) + 2rem);
+  padding-bottom: 5rem;
+}
+
+.inside__reduced-header {
+  margin-bottom: 2.5rem;
+}
+
+.inside__reduced-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.inside__reduced-beat {
+  position: relative;
+  min-height: 68svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.inside__reduced-word {
+  font-family: var(--font-display);
+  font-size: min(36svh, calc(78vw / (var(--char-count, 6) * 0.45)));
+  line-height: 0.88;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.inside__reduced-bottle {
+  height: 52svh;
+  width: auto;
+  object-fit: contain;
+  z-index: 12;
+  margin: -14svh 0 1.25rem;
+}
+
+.inside__reduced-callout {
+  text-align: center;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}

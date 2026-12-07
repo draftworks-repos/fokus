@@ -1,0 +1,275 @@
+.footer {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  contain: style;
+}
+
+/* Info layer (top ~55% inside shared container, above pile links-wise) */
+.footer__info {
+  position: relative;
+  z-index: 20;
+  min-height: 55svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(3rem, 7svh, 5.5rem);
+  padding-bottom: clamp(1rem, 2.5svh, 2rem);
+  pointer-events: none;
+}
+
+.footer__top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.footer__brand-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 56%;
+  pointer-events: auto;
+}
+
+.footer__statement {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 120px);
+  line-height: 0.9;
+  color: var(--color-cream);
+  letter-spacing: -0.01em;
+}
+
+.footer__tagline {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(16px, 1.35vw, 22px);
+  line-height: 1.3;
+  color: var(--color-cream);
+  margin-top: clamp(0.65rem, 1.4svh, 1.15rem);
+}
+
+/* Three link groups on right */
+.footer__groups {
+  flex: 0 1 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(110px, auto));
+  gap: clamp(1.5rem, 3.5vw, 3.75rem);
+  pointer-events: auto;
+}
+
+.footer__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer__group-title {
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+  line-height: 1.1;
+  color: var(--color-sticker-yellow);
+  margin: 0;
+}
+
+.footer__link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer__link-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.footer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(16px, 1.15vw, 20px);
+  line-height: 1.28;
+  color: var(--color-cream);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-link--btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.footer-link__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.footer-link__visual {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.footer-link__word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.footer-link__space {
+  display: inline-block;
+}
+
+.footer-link__char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.footer__wapas-tag {
+  margin-top: 0.2rem;
+  font-size: clamp(14px, 1vw, 17px);
+  padding: 0.44rem 0.9rem;
+}
+
+/* Bottom row inside info layer: 13px cream at 60%, no decorative lines */
+.footer__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 4svh, 3rem);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  color: rgba(255, 243, 214, 0.6);
+  pointer-events: auto;
+}
+
+/* Giant cut-off wordmark at bottom (bottom ~22% clipped by footer edge) */
+.footer__wordmark-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 4;
+  transform: translateY(22%);
+}
+
+.footer__wordmark {
+  font-family: var(--font-display);
+  font-size: 34vw;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: var(--color-cream);
+  display: inline-flex;
+  align-items: baseline;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.footer__wordmark-letter {
+  display: inline-block;
+  transform-origin: 50% 65%;
+  will-change: transform, color;
+}
+
+/* Physics fruit pile layer (above wordmark z:4, below info links z:20) */
+.footer__pile {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.footer-pile__piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Transparent interactive layer for Matter.MouseConstraint & click/tap pop */
+.footer__interactive-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  cursor: grab;
+  background: transparent;
+}
+
+.footer__interactive-layer:active {
+  cursor: grabbing;
+}
+
+/* Mobile (<= 768px): stacked info, 2-col or wrapped links, 44vw wordmark, no drag */
+@media (max-width: 768px) {
+  .footer {
+    min-height: 100svh;
+  }
+
+  .footer__info {
+    min-height: 60svh;
+    padding-top: clamp(5rem, 10.5svh, 6.25rem);
+    padding-bottom: 1.25rem;
+  }
+
+  .footer__top-row {
+    flex-direction: column;
+    gap: 1.65rem;
+  }
+
+  .footer__brand-col {
+    max-width: 100%;
+  }
+
+  .footer__groups {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem 1.25rem;
+  }
+
+  .footer-link {
+    white-space: normal;
+  }
+
+  .footer__wordmark {
+    font-size: 44vw;
+  }
+
+  .footer__interactive-layer {
+    cursor: default;
+    touch-action: pan-y;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-pile__piece {
+    top: auto;
+    will-change: auto;
+  }
+}

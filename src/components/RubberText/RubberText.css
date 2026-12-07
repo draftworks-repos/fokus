@@ -1,0 +1,35 @@
+.rubber-text {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.rubber-text__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.rubber-text--spaced .rubber-text__group {
+  row-gap: 0.09em;
+}
+
+.rubber-text__line {
+  display: block;
+  overflow: visible;
+}
+
+.rubber-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rubber-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+}

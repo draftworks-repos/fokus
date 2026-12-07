@@ -1,0 +1,648 @@
+.build-pack {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: var(--color-purple);
+  color: var(--color-cream);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  contain: style;
+}
+
+/* Giant outlined ghost word "PACK" centered behind the crate */
+.build-pack__ghost-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.build-pack__ghost-word {
+  font-family: var(--font-display);
+  font-size: min(70svh, 40vw);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 3px #9556ff;
+  letter-spacing: 0.01em;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Reward edge decoration layer (front, cropped by section edges) */
+.build-pack__decor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 26;
+  overflow: hidden;
+}
+
+.build-pack__decor-item {
+  position: absolute;
+  pointer-events: none;
+}
+
+.build-pack__decor-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Clone flight portal */
+.build-pack__flight-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 42;
+}
+
+.build-pack__flight-img {
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.build-pack__crate-chip {
+  width: 64px;
+  background-color: var(--color-cream);
+  border: 2px solid var(--color-ink);
+  border-radius: 10px;
+  padding: 5px 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  align-items: center;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.build-pack__crate-chip-img {
+  width: 14px;
+  height: 21px;
+  object-fit: contain;
+  display: block;
+}
+
+.build-pack__container {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--nav-h) + 1.15rem);
+  padding-bottom: clamp(1.75rem, 4svh, 3.25rem);
+}
+
+/* Desktop 3-column grid inside shared container: 28vw | 44vw (max 760px) | 20vw */
+.build-pack__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 27vw) minmax(0, min(44vw, 760px)) minmax(0, 19.5vw);
+  grid-template-rows: auto 1fr auto auto 1fr;
+  column-gap: clamp(10px, 1.25vw, 24px);
+  row-gap: 0.9rem;
+  align-items: center;
+}
+
+.build-pack__header {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+}
+
+.build-pack__heading {
+  font-size: clamp(2.5rem, 4.35vw, 4.75rem);
+  color: var(--color-cream);
+  line-height: 0.88;
+}
+
+.build-pack__heading-outline {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--color-cream);
+}
+
+/* Left column flavor rows */
+.build-pack__rows {
+  grid-column: 1;
+  grid-row: 2 / 6;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.8svh, 1.5rem);
+}
+
+.build-pack__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1vw, 0.95rem);
+}
+
+.build-pack__row-thumb {
+  height: 14svh;
+  width: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.build-pack__row-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.build-pack__row-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 0.96;
+  color: var(--color-cream);
+  text-transform: uppercase;
+}
+
+.build-pack__row-price {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: rgba(255, 243, 214, 0.82);
+}
+
+.build-pack__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.build-pack__step-btn,
+.build-pack__step-count {
+  font-size: 0.95rem;
+  padding: 0.34rem 0.65rem;
+  min-width: 2.05rem;
+  justify-content: center;
+}
+
+.build-pack__step-btn.is-disabled,
+.build-pack__add-cta.is-disabled {
+  opacity: 0.4;
+}
+
+.build-pack__step-btn.is-disabled {
+  cursor: not-allowed;
+}
+
+/* Center column: Pure CSS 6-pack crate */
+.build-pack__crate-col {
+  grid-column: 2;
+  grid-row: 1 / 6;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.pack-crate__wrap {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  padding-top: 6svh;
+  padding-bottom: 1.5rem;
+}
+
+/* Soft shadow under whole crate */
+.pack-crate__ground-shadow {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 0.1rem;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 11, 11, 0.36) 0%,
+    rgba(11, 11, 11, 0.18) 45%,
+    rgba(11, 11, 11, 0) 75%
+  );
+  pointer-events: none;
+}
+
+.pack-crate__box {
+  position: relative;
+  width: 100%;
+  padding: 0 3.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Recessed back wall & two slightly lighter ink end walls with 1px top-left emboss */
+.pack-crate__back-wall {
+  position: absolute;
+  left: 3.5%;
+  right: 3.5%;
+  top: 44%;
+  bottom: 0;
+  background-color: #121212;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pack-crate__side-wall {
+  position: absolute;
+  bottom: 0;
+  width: 3.6%;
+  height: 56%;
+  background-color: #1c1c1c;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pack-crate__side-wall--left {
+  left: 0;
+  clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 100%);
+}
+
+.pack-crate__side-wall--right {
+  right: 0;
+  clip-path: polygon(0 0, 100% 44%, 100% 100%, 0 100%);
+}
+
+.pack-crate__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.1vw, 16px);
+  align-items: end;
+}
+
+.pack-crate__row--back {
+  transform: scale(0.92) translateY(-12%);
+  transform-origin: center bottom;
+  z-index: 1;
+  margin-bottom: calc(-20svh);
+}
+
+.pack-crate__row--front {
+  z-index: 2;
+}
+
+.pack-crate__cell {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.pack-crate__cell-slot {
+  position: relative;
+  height: min(30svh, 19.5vw);
+  aspect-ratio: 2 / 3;
+  width: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.pack-crate__cell-shadow {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 11, 11, 0.95) 0%,
+    rgba(11, 11, 11, 0.45) 50%,
+    rgba(11, 11, 11, 0) 76%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Pure CSS faint outlined bottle silhouette (cream at 12%) */
+.pack-crate__silhouette {
+  position: relative;
+  width: 58%;
+  height: 92%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.pack-crate__sil-cap {
+  width: 34%;
+  height: 9%;
+  border: 1.5px solid rgba(255, 243, 214, 0.12);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+}
+
+.pack-crate__sil-neck {
+  width: 38%;
+  height: 10%;
+  border-left: 1.5px solid rgba(255, 243, 214, 0.12);
+  border-right: 1.5px solid rgba(255, 243, 214, 0.12);
+}
+
+.pack-crate__sil-body {
+  width: 100%;
+  height: 76%;
+  border: 1.5px solid rgba(255, 243, 214, 0.12);
+  border-radius: 26% 26% 10% 10% / 14% 14% 6% 6%;
+}
+
+.pack-crate__bottle-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+  transition: opacity 0.12s ease;
+}
+
+.pack-crate__bottle-wrap.is-hidden {
+  opacity: 0;
+}
+
+#pack-crate-cell-1-slot .pack-crate__bottle-wrap {
+  transition: none;
+}
+
+.pack-crate__bottle-wrap.is-visible {
+  opacity: 1;
+}
+
+.pack-crate__bottle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Front wall: flat ink panel covering lower 34% of front-row bottles, z 3 */
+.pack-crate__front-wall {
+  position: relative;
+  z-index: 3;
+  height: calc(min(30svh, 19.5vw) * 0.34);
+  margin-top: calc(min(30svh, 19.5vw) * -0.34);
+  margin-inline: -3.76%;
+  background-color: var(--color-ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  pointer-events: none;
+}
+
+.pack-crate__stripe {
+  display: block;
+  width: 88%;
+  height: 3px;
+  background-color: var(--color-cream);
+}
+
+.pack-crate__stencil {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.1svh, 2.25rem);
+  line-height: 0.9;
+  letter-spacing: 0.14em;
+  color: var(--color-cream);
+  user-select: none;
+}
+
+/* Right column: Summary & Presets */
+.build-pack__summary-main {
+  grid-column: 3;
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.build-pack__summary-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.build-pack__count {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 16svh, 9.5rem);
+  line-height: 0.85;
+  color: var(--color-cream);
+}
+
+.build-pack__total {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1;
+  color: var(--color-cream);
+}
+
+.build-pack__cta-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.build-pack__add-cta {
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  padding: 0.68rem 1.2rem;
+  white-space: nowrap;
+}
+
+.build-pack__added-toast {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.85rem;
+}
+
+.build-pack__presets {
+  grid-column: 3;
+  grid-row: 4;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+.build-pack__preset-btn {
+  font-size: 0.84rem;
+  padding: 0.42rem 0.82rem;
+}
+
+/* Tablet narrowing prevention before 768px breakpoint */
+@media (max-width: 1120px) and (min-width: 769px) {
+  .build-pack__grid {
+    grid-template-columns: minmax(0, 29vw) minmax(0, 42vw) minmax(0, 21vw);
+  }
+
+  .build-pack__row-name {
+    font-size: 22px;
+  }
+
+  .build-pack__row-thumb {
+    height: 11svh;
+  }
+}
+
+/* Mobile (max-width 768px): Header -> Crate (88vw) -> Summary in 1 row -> Compact rows -> Presets */
+@media (max-width: 768px) {
+  .build-pack__container {
+    padding-top: calc(var(--nav-h) + 0.75rem);
+    padding-bottom: 2.75rem;
+  }
+
+  .build-pack__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.1rem;
+  }
+
+  .build-pack__header {
+    order: 1;
+  }
+
+  .build-pack__heading {
+    font-size: clamp(2.35rem, 10.5vw, 3.2rem);
+  }
+
+  .build-pack__heading-outline {
+    -webkit-text-stroke-width: 2px;
+  }
+
+  .build-pack__ghost-layer {
+    align-items: flex-start;
+    padding-top: 16svh;
+  }
+
+  .build-pack__ghost-word {
+    font-size: 46vw;
+    -webkit-text-stroke-width: 2px;
+  }
+
+  .build-pack__crate-col {
+    order: 2;
+    width: 100%;
+  }
+
+  .pack-crate__wrap {
+    width: 88vw;
+    margin-inline: auto;
+    padding-top: 3svh;
+    padding-bottom: 1rem;
+  }
+
+  .pack-crate__cell-slot {
+    height: min(21svh, 36vw);
+  }
+
+  .pack-crate__row--back {
+    margin-bottom: calc(min(21svh, 36vw) * -0.58);
+  }
+
+  .pack-crate__front-wall {
+    height: calc(min(21svh, 36vw) * 0.34);
+    margin-top: calc(min(21svh, 36vw) * -0.34);
+    padding: 4px 0;
+  }
+
+  .pack-crate__stencil {
+    font-size: 1.15rem;
+  }
+
+  /* Summary in one row: count, total, Add pack to cart tag */
+  .build-pack__summary-main {
+    order: 3;
+    align-self: stretch;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .build-pack__summary-numbers {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .build-pack__count {
+    font-size: 2.85rem;
+  }
+
+  .build-pack__total {
+    font-size: 1.35rem;
+  }
+
+  .build-pack__cta-wrap {
+    align-items: flex-end;
+  }
+
+  .build-pack__add-cta {
+    font-size: 0.86rem;
+    padding: 0.52rem 0.9rem;
+  }
+
+  /* Compact flavor rows */
+  .build-pack__rows {
+    order: 4;
+    gap: 0.7rem;
+  }
+
+  .build-pack__row-thumb {
+    height: 10svh;
+  }
+
+  .build-pack__row-name {
+    font-size: 22px;
+  }
+
+  .build-pack__step-btn,
+  .build-pack__step-count {
+    font-size: 0.84rem;
+    padding: 0.28rem 0.52rem;
+    min-width: 1.75rem;
+  }
+
+  /* Surprise me and 2 of each at bottom */
+  .build-pack__presets {
+    order: 5;
+    justify-content: flex-start;
+    margin-top: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pack-crate__bottle-wrap {
+    transition: opacity 0.16s ease;
+  }
+}

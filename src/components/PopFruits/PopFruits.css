@@ -1,0 +1,59 @@
+.pop-fruits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pop-fruits--back {
+  z-index: var(--z-fruits-back);
+}
+
+.pop-fruits--front {
+  z-index: var(--z-fruits-front);
+}
+
+.pop-fruits--edge {
+  z-index: var(--z-fruits-edge);
+}
+
+.pop-fruits__origin {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.pop-fruit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pop-fruit__parallax,
+.pop-fruit__bob {
+  width: 100%;
+  height: 100%;
+}
+
+.pop-fruit__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  filter: var(--png-tone) var(--png-shadow-md);
+}
+
+.pop-fruit[data-shadow='sm'] .pop-fruit__img {
+  filter: var(--png-tone) var(--png-shadow-sm);
+}
+
+.pop-fruit[data-shadow='lg'] .pop-fruit__img {
+  filter: var(--png-tone) var(--png-shadow-lg);
+}
+
+/* Only screen-edge foreground pieces get 5px blur; all ring pieces remain sharp */
+.pop-fruit--edge .pop-fruit__img {
+  filter: blur(5px) var(--png-tone) var(--png-shadow-lg);
+}
