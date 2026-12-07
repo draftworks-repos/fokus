@@ -182,7 +182,7 @@ function replaceTabIcon(dataUrl) {
 }
 
 /**
- * Starts the synced browser tab icon animation cleanly once from main.jsx.
+ * Starts the synced browser tab icon animation while the desktop app is mounted.
  */
 export function startTabFavicon() {
   if (typeof window === 'undefined' || typeof document === 'undefined' || tabStarted) {

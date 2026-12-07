@@ -15,9 +15,12 @@ import Community from './sections/Community/Community';
 import Footer from './sections/Footer/Footer';
 import CartDrawer from './components/CartDrawer/CartDrawer';
 import OrderPopup from './components/OrderPopup/OrderPopup';
+import { startTabFavicon } from './lib/faviconAnimator';
 
 export default function App() {
   const grainRef = useRef(null);
+
+  useEffect(startTabFavicon, []);
 
   useEffect(() => {
     const el = grainRef.current;

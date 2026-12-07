@@ -26,6 +26,42 @@ body.is-loading {
   overflow-x: clip;
 }
 
+.desktop-notice {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.desktop-notice__content {
+  width: min(100%, 26rem);
+  padding: clamp(1.25rem, 6vw, 2.5rem);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  background: var(--color-cream);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.desktop-notice__content > svg {
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+.desktop-notice__content h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.desktop-notice__content p {
+  margin-top: 0.75rem;
+  line-height: 1.45;
+}
+
 /* Shared layout container across Hero, FlavorNav, and Navbar */
 .container {
   width: min(100% - 2 * var(--gutter), 1920px);
