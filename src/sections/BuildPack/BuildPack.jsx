@@ -610,15 +610,6 @@ export default function BuildPack() {
             aria-hidden="true"
           />
 
-          {/* Pure CSS faint outlined bottle silhouette when empty or hidden */}
-          {!showBottle && (
-            <div className="pack-crate__silhouette" aria-hidden="true">
-              <span className="pack-crate__sil-cap" />
-              <span className="pack-crate__sil-neck" />
-              <span className="pack-crate__sil-body" />
-            </div>
-          )}
-
           {/* Placed bottle */}
           {flavor && (
             <div

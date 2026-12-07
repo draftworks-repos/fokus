@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { WarningIcon } from '@phosphor-icons/react/dist/icons/Warning';
 import { gsap } from '../../lib/gsap';
 import { preloadAssets } from '../../lib/preload';
 import { ASSETS } from '../../data/assets';
 import { FLAVORS, HERO_BASE_SPLASHES, HERO_DRIFT_ICE, HERO_FRUITS } from '../../data/flavors';
 import { useFlavor } from '../../context/FlavorContext';
 import './Loader.css';
+
+const SLOW_CONNECTION_DELAY_MS = 5000;
 
 const LETTERS = [
   { char: 'F', x: 75 },
@@ -17,10 +20,12 @@ const LETTERS = [
 export default function Loader() {
   const { setLoaderDone, reducedMotion } = useFlavor();
   const [hidden, setHidden] = useState(false);
+  const [showSlowConnection, setShowSlowConnection] = useState(false);
 
   const panelRef = useRef(null);
   const wordmarkRef = useRef(null);
-  const progressRef = useRef(null);
+  const progressTrackRef = useRef(null);
+  const progressCounterRef = useRef(null);
   const letterRefs = useRef([]);
   const shadowRefs = useRef([]);
   const groupRefs = useRef([]);
@@ -55,30 +60,59 @@ export default function Loader() {
       return;
     }
 
+    const track = progressTrackRef.current;
+    const counter = progressCounterRef.current;
+    if (!track || !counter) return;
+
     document.body.classList.add('is-loading');
 
     let cancelled = false;
-    let progressVal = 0;
+    const progress = { value: 0 };
+    setShowSlowConnection(false);
+    const slowConnectionTimer = window.setTimeout(() => {
+      setShowSlowConnection(true);
+    }, SLOW_CONNECTION_DELAY_MS);
+
+    const cancelLoading = () => {
+      cancelled = true;
+      window.clearTimeout(slowConnectionTimer);
+      gsap.killTweensOf(progress);
+      document.body.classList.remove('is-loading');
+    };
+
+    const renderProgress = () => {
+      track.style.setProperty('--loader-progress', progress.value);
+      const percentage = `${Math.floor(progress.value * 100)}%`;
+      if (counter.textContent !== percentage) counter.textContent = percentage;
+    };
+
+    renderProgress();
 
     const updateBar = (target) => {
-      progressVal = Math.max(progressVal, target);
-      if (progressRef.current) {
-        gsap.to(progressRef.current, {
-          scaleX: progressVal,
-          duration: 0.35,
-          ease: 'power2.out',
-        });
+      if (reducedMotion) {
+        progress.value = target;
+        renderProgress();
+        return;
       }
+      return gsap.to(progress, {
+        value: target,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: true,
+        onUpdate: renderProgress,
+      });
     };
 
     const assetsPromise = preloadAssets(heroUrls, (p) => {
-      if (!cancelled) updateBar(p);
+      if (!cancelled && p < 1) updateBar(p);
+    }).then(() => {
+      window.clearTimeout(slowConnectionTimer);
+      if (!cancelled) return updateBar(1);
     });
 
     if (reducedMotion) {
       Promise.all([assetsPromise, new Promise((r) => setTimeout(r, 350))]).then(() => {
         if (cancelled) return;
-        updateBar(1);
         gsap.to(panelRef.current, {
           opacity: 0,
           duration: 0.6,
@@ -91,10 +125,7 @@ export default function Loader() {
           },
         });
       });
-      return () => {
-        cancelled = true;
-        document.body.classList.remove('is-loading');
-      };
+      return cancelLoading;
     }
 
     const minDurationPromise = new Promise((r) => setTimeout(r, 2400));
@@ -172,8 +203,6 @@ export default function Loader() {
 
       Promise.all([assetsPromise, minDurationPromise, introPromise]).then(() => {
         if (cancelled || !panelRef.current || !wordmarkRef.current) return;
-        updateBar(1);
-
         const navTarget = document.getElementById('navbar-logo-target');
         const wordRect = wordmarkRef.current.getBoundingClientRect();
 
@@ -238,8 +267,7 @@ export default function Loader() {
     }, panelRef);
 
     return () => {
-      cancelled = true;
-      document.body.classList.remove('is-loading');
+      cancelLoading();
       ctx.revert();
     };
   }, [reducedMotion, setLoaderDone]);
@@ -291,8 +319,15 @@ export default function Loader() {
           ))}
         </svg>
       </div>
-      <div className="fokus-loader__bar-track" aria-hidden="true">
-        <div ref={progressRef} className="fokus-loader__bar-fill" />
+      {showSlowConnection && (
+        <p className="fokus-loader__connection-notice">
+          <WarningIcon size={18} weight="fill" aria-hidden="true" />
+          <span>Your connection seems slow. Still loading…</span>
+        </p>
+      )}
+      <div ref={progressTrackRef} className="fokus-loader__bar-track" aria-hidden="true">
+        <div className="fokus-loader__bar-fill" />
+        <span ref={progressCounterRef} className="fokus-loader__bar-counter">0%</span>
       </div>
     </div>
   );

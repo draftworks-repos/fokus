@@ -52,6 +52,7 @@
 }
 
 .fokus-loader__bar-track {
+  --loader-progress: 0;
   position: absolute;
   left: 0;
   right: 0;
@@ -65,6 +66,37 @@
   height: 100%;
   background-color: var(--color-cream);
   transform-origin: left center;
-  transform: scaleX(0);
+  transform: scaleX(var(--loader-progress));
   will-change: transform;
+}
+
+.fokus-loader__bar-counter {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: clamp(0px, calc(100% * var(--loader-progress) - 2.5ch), calc(100% - 5ch));
+  width: 5ch;
+  color: var(--color-cream);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.fokus-loader__connection-notice {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--color-cream);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.fokus-loader__connection-notice > svg {
+  flex-shrink: 0;
+  color: var(--color-sticker-yellow);
 }
